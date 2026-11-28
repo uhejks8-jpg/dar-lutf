@@ -108,6 +108,21 @@ footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:v
 .img img{width:100%;height:100%;object-fit:cover;display:block}
 .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:6px}.gal img{flex:0 0 100%;height:260px;object-fit:cover;scroll-snap-align:center}
 @media(max-width:430px){.logo{font-size:17px}.logo span{display:none}header .pill{padding:4px 9px;font-size:13px}}
+
+.nav{display:none}.nav a{color:var(--ink);text-decoration:none;opacity:.85;font-size:16px}.nav a:hover{color:var(--gold);opacity:1}
+.orn{height:22px;max-width:1240px;margin:0 auto;opacity:.8;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22' viewBox='0 0 44 22'%3E%3Cpath d='M22 2l8 9-8 9-8-9z' fill='none' stroke='%23d4af37' stroke-width='1.4'/%3E%3Cpath d='M0 11h12M32 11h12' stroke='%23d4af37' stroke-width='1' opacity='.6'/%3E%3C/svg%3E") repeat-x center}
+.stat{border-radius:70px 70px 14px 14px;padding-top:26px}
+.badge.st{top:auto;bottom:10px;background:#7a1f1f;color:#fff}
+@media(min-width:900px){
+ .wrap{max-width:1240px;padding:0 40px}
+ header .wrap{height:68px;gap:14px}.logo{font-size:26px}.nav{display:flex;gap:26px;margin-inline-end:auto;margin-inline-start:30px}
+ section{padding:96px 0}.hero{min-height:88vh}.hero h1{font-size:104px}
+ .search{grid-template-columns:2fr 1.4fr 1fr 1fr auto;max-width:1000px;padding:18px}
+ .grid{grid-template-columns:repeat(3,1fr);gap:28px}.img{height:230px}
+ .modal{align-items:center;padding:24px}.sheet{border-radius:22px;max-width:880px;max-height:88vh}
+ .two{grid-template-columns:repeat(3,1fr)}.stats{grid-template-columns:repeat(4,1fr)}.gal img{height:420px}
+ .card:hover{box-shadow:0 18px 44px var(--sh)}}
+@media(min-width:1400px){.wrap{max-width:1360px}.grid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
@@ -115,6 +130,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:v
 
 <header><div class="wrap">
 <div class="logo">دار لطف <span data-t="brandsfx">العقارية</span></div>
+<nav class="nav"><a href="#props" data-t="navp">العقارات</a><a href="#expat" data-t="nave">للمغتربين</a></nav>
 <select id="cur" class="pill" aria-label="currency" style="background:var(--bg)"><option value="YER">ر.ي</option><option value="USD">$</option><option value="SAR">ر.س</option></select>
 <button class="pill" id="acc" data-t="acc">حسابي</button>
 <button class="pill" id="lang">EN</button>
@@ -140,6 +156,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:v
 <button class="btn" id="go" data-t="search">بحث</button>
 </div></div></div>
 
+<div class="orn" aria-hidden="true"></div>
 <section id="props"><div class="wrap">
 <h2 data-t="props">العقارات</h2><p class="sub" data-t="props2">عقارات مختارة في أحياء صنعاء</p>
 <div class="cats" id="cats"></div>
@@ -155,6 +172,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:v
 <div class="stat"><b data-n="3">0</b><div data-t="s4">عملات</div></div>
 </div></div></section>
 
+<div class="orn" aria-hidden="true"></div>
 <section id="expat"><div class="wrap">
 <h2 data-t="exph">للمغتربين اليمنيين</h2><p class="sub" data-t="expp">عاين وابتَع من خارج اليمن مع فريق دار لطف.</p>
 <div class="two">
@@ -192,8 +210,8 @@ let P=[
 {id:6,t:"bld",h:"شارع الزبيري",n:["عمارة تجارية بالزبيري","Zubairi Street Building"],p:560000,m:520,r:12,fl:5,f:0,v:0,doc:"سجل عقاري",ins:null,upd:"2026-09-18",hue:45},
 {id:7,t:"land",h:"خط المطار الجديد",n:["أرض سكنية خط المطار","Airport Road Land"],p:95000,m:700,r:0,fl:0,f:0,v:0,doc:"بصيرة",ins:null,upd:"2026-10-27",hue:120},
 {id:8,t:"house",h:"سعوان",n:["بيت واسع في سعوان","Spacious House, Sawan"],p:150000,m:320,r:6,fl:2,f:0,v:0,doc:"بصيرة",ins:null,upd:"2026-11-08",hue:300}];
-const T={ar:{brandsfx:"العقارية",acc:"حسابي",sub:"اكتشف عقارك في صنعاء بثقة",founder:"المؤسس والمدير",anyp:"أي سعر",search:"بحث",props:"العقارات",props2:"عقارات مختارة في أحياء صنعاء",trusth:"الثقة والتوثيق",trustp:"لا تُمنح شارة «موثوق» إلا بعد فحص ميداني واعتماد المدير.",s1:"عقار معروض",s2:"حيّ ومنطقة",s3:"عقار موثّق",s4:"عملات",exph:"للمغتربين اليمنيين",expp:"عاين وابتَع من خارج اليمن مع فريق دار لطف.",viewh:"طلب معاينة عن بُعد",buyh:"طلب شراء من خارج اليمن",convh:"محول العملات",m1:"صور ومعاينة مصورة",m2:"مكالمة فيديو لمشاهدة العقار",send:"إرسال عبر واتساب",ratenote:"أسعار الصرف هنا قيم تجريبية وليست مباشرة؛ سيحدّثها المدير من لوحة التحكم بعد ربط الخادم.",all:"جميع المناطق",qph:"ابحث عن عقار…",name:"الاسم",country:"بلد الإقامة",propph:"العقار أو الحي",budget:"الميزانية",note:"ملاحظات"},
-en:{brandsfx:"Real Estate",acc:"Account",sub:"Discover your Sana'a property with confidence",founder:"Founder & Manager",anyp:"Any price",search:"Search",props:"Properties",props2:"Selected properties across Sana'a",trusth:"Trust & Verification",trustp:"A Verified badge is granted only after a field inspection and admin approval.",s1:"Listings",s2:"Districts",s3:"Verified",s4:"Currencies",exph:"For Yemeni Expatriates",expp:"View and buy from abroad with the Dar Lutf team.",viewh:"Remote viewing request",buyh:"Purchase request from abroad",convh:"Currency converter",m1:"Photos & recorded tour",m2:"Video call to see the property",send:"Send via WhatsApp",ratenote:"Rates here are sample values, not live; the admin will update them once the server is connected.",all:"All districts",qph:"Search properties…",name:"Name",country:"Country of residence",propph:"Property or district",budget:"Budget",note:"Notes"}};
+const T={ar:{brandsfx:"العقارية",acc:"حسابي",navp:"العقارات",nave:"للمغتربين",sub:"اكتشف عقارك في صنعاء بثقة",founder:"المؤسس والمدير",anyp:"أي سعر",search:"بحث",props:"العقارات",props2:"عقارات مختارة في أحياء صنعاء",trusth:"الثقة والتوثيق",trustp:"لا تُمنح شارة «موثوق» إلا بعد فحص ميداني واعتماد المدير.",s1:"عقار معروض",s2:"حيّ ومنطقة",s3:"عقار موثّق",s4:"عملات",exph:"للمغتربين اليمنيين",expp:"عاين وابتَع من خارج اليمن مع فريق دار لطف.",viewh:"طلب معاينة عن بُعد",buyh:"طلب شراء من خارج اليمن",convh:"محول العملات",m1:"صور ومعاينة مصورة",m2:"مكالمة فيديو لمشاهدة العقار",send:"إرسال عبر واتساب",ratenote:"أسعار الصرف هنا قيم تجريبية وليست مباشرة؛ سيحدّثها المدير من لوحة التحكم بعد ربط الخادم.",all:"جميع المناطق",qph:"ابحث عن عقار…",name:"الاسم",country:"بلد الإقامة",propph:"العقار أو الحي",budget:"الميزانية",note:"ملاحظات"},
+en:{brandsfx:"Real Estate",acc:"Account",navp:"Properties",nave:"Expatriates",sub:"Discover your Sana'a property with confidence",founder:"Founder & Manager",anyp:"Any price",search:"Search",props:"Properties",props2:"Selected properties across Sana'a",trusth:"Trust & Verification",trustp:"A Verified badge is granted only after a field inspection and admin approval.",s1:"Listings",s2:"Districts",s3:"Verified",s4:"Currencies",exph:"For Yemeni Expatriates",expp:"View and buy from abroad with the Dar Lutf team.",viewh:"Remote viewing request",buyh:"Purchase request from abroad",convh:"Currency converter",m1:"Photos & recorded tour",m2:"Video call to see the property",send:"Send via WhatsApp",ratenote:"Rates here are sample values, not live; the admin will update them once the server is connected.",all:"All districts",qph:"Search properties…",name:"Name",country:"Country of residence",propph:"Property or district",budget:"Budget",note:"Notes"}};
 let L="ar",cat="all";
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const t=k=>T[L][k]||k;
@@ -204,7 +222,7 @@ function typeName(k){return TYPES[k][L=="ar"?0:1]}
 function render(){
  const q=$("#q").value.trim().toLowerCase(),h=$("#hood").value,ty=$("#type").value,mx=+$("#maxp").value;
  const list=P.filter(p=>(cat=="all"||p.t==cat)&&(ty=="all"||p.t==ty)&&(h=="all"||p.h==h)&&(!mx||p.p<=mx)&&(!q||(p.n[0]+p.n[1]+p.h).toLowerCase().includes(q)));
- $("#grid").innerHTML=list.length?list.map(p=>`<article class="card" data-id="${p.id}"><div class="img">${pic(p)}${p.v?`<span class="badge">✔ ${L=="ar"?"موثوق":"Verified"}</span>`:""}${p.f?`<span class="badge feat">★ ${L=="ar"?"مميز":"Featured"}</span>`:""}</div><div class="cb"><h3>${p.n[L=="ar"?0:1]}</h3><div class="price">${fmt(p.p)}</div><div class="meta"><span>📍 ${p.h}</span><span>${typeName(p.t)}</span><span>${p.m} م²</span>${p.r?`<span>${p.r} ${L=="ar"?"غرف":"rooms"}</span>`:""}</div></div></article>`).join(""):`<p class="empty">${L=="ar"?"لا توجد عقارات مطابقة. جرّب «جميع المناطق» أو غيّر السعر.":"No matching properties. Try all districts or a higher price."}</p>`;
+ $("#grid").innerHTML=list.length?list.map(p=>`<article class="card" data-id="${p.id}"><div class="img">${pic(p)}${p.v?`<span class="badge">✔ ${L=="ar"?"موثوق":"Verified"}</span>`:""}${p.f?`<span class="badge feat">★ ${L=="ar"?"مميز":"Featured"}</span>`:""}${p.st&&p.st!="available"?`<span class="badge st">${p.st=="sold"?(L=="ar"?"مباع":"Sold"):(L=="ar"?"محجوز":"Reserved")}</span>`:""}</div><div class="cb"><h3>${p.n[L=="ar"?0:1]}</h3><div class="price">${fmt(p.p)}</div><div class="meta"><span>📍 ${p.h}</span><span>${typeName(p.t)}</span><span>${p.m} م²</span>${p.r?`<span>${p.r} ${L=="ar"?"غرف":"rooms"}</span>`:""}</div></div></article>`).join(""):`<p class="empty">${L=="ar"?"لا توجد عقارات مطابقة. جرّب «جميع المناطق» أو غيّر السعر.":"No matching properties. Try all districts or a higher price."}</p>`;
 }
 function fillSelects(){
  const hs=$("#hood"),hv=hs.value||"all";hs.innerHTML=`<option value="all">${t("all")}</option>`+HOODS.map(x=>`<option>${x}</option>`).join("");hs.value=hv;
@@ -227,8 +245,8 @@ function open(id){
  <li><span>${ar?"حالة التحقق":"Status"}</span><b>${p.v?(ar?"موثوق — اعتمده المدير":"Verified — admin approved"):(ar?"غير معتمد":"Not verified")}</b></li>
  <li><span>${ar?"آخر تحديث":"Last updated"}</span><b>${p.upd}</b></li></ul></div>
  <div id="lk"></div>
- <div style="display:flex;gap:8px;margin-top:12px"><button class="btn" style="flex:1" data-a="share" data-i="${p.id}">🔗 ${ar?"مشاركة العرض":"Share"}</button><button class="btn ghost" style="flex:1" data-a="copylink" data-i="${p.id}">${ar?"نسخ الرابط":"Copy link"}</button></div><a class="wa" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${msg}">✆ ${ar?"تواصل عبر واتساب":"Contact on WhatsApp"}</a></div>`;
- $("#m").classList.add("open");try{history.replaceState(null,"","?p="+id)}catch(e){}lockUI(p);
+ <div style="display:flex;gap:8px;margin-top:12px"><button class="btn" style="flex:1" data-a="share" data-i="${p.id}">🔗 ${ar?"مشاركة العرض":"Share"}</button><button class="btn ghost" style="flex:1" data-a="copylink" data-i="${p.id}">${ar?"نسخ الرابط":"Copy link"}</button></div><a class="wa" data-a="wa" data-i="${p.id}" target="_blank" rel="noopener" href="https://wa.me/${WA}?text=${msg}">✆ ${ar?"تواصل عبر واتساب":"Contact on WhatsApp"}</a></div>`;
+ $("#m").classList.add("open");try{history.replaceState(null,"","?p="+id)}catch(e){}track("property_view",+id);lockUI(p);
 }
 $("#grid").addEventListener("click",e=>{const c=e.target.closest(".card");if(c)open(c.dataset.id)});
 $("#m").addEventListener("click",e=>{if(e.target.id=="m"||e.target.classList.contains("x")){$("#m").classList.remove("open");try{history.replaceState(null,"",location.pathname)}catch(_){}}});
@@ -238,11 +256,11 @@ $("#cats").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(
 $("#cur").onchange=render;$("#lang").onclick=()=>{L=L=="ar"?"en":"ar";applyLang()};
 $("#theme").onclick=()=>{const d=document.documentElement;d.dataset.theme=d.dataset.theme=="dark"?"light":"dark";$("#theme").textContent=d.dataset.theme=="dark"?"☀":"☾"};
 ["#amt","#from","#to"].forEach(s=>$(s).addEventListener("input",conv));
-$("#waf").href=`https://wa.me/${WA}`;
+$("#waf").href=`https://wa.me/${WA}`;$("#waf").addEventListener("click",()=>track("whatsapp"));
 // WhatsApp forms (no server: opens a prefilled chat, nothing is stored)
 [["#f1","معاينة عن بُعد / Remote viewing"],["#f2","طلب شراء من الخارج / Purchase request"]].forEach(([s,title])=>{
  $(s+" button").onclick=()=>{const m=$$(s+" [name]").map(e=>`${e.name}: ${e.value}`).join("\n");const o={kind:s=="#f1"?"remote_view":"purchase",name:$(s+" [name=name]").value,country:$(s+" [name=country]").value,details:m};api("/rest/v1/requests",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify(o)}).catch(()=>{});open_wa(title+"\n"+m)}});
-function open_wa(txt){window.open(`https://wa.me/${WA}?text=${encodeURIComponent(txt)}`,"_blank","noopener")}
+function open_wa(txt){track("whatsapp");window.open(`https://wa.me/${WA}?text=${encodeURIComponent(txt)}`,"_blank","noopener")}
 // effects
 for(let i=0;i<40;i++){const s=document.createElement("i");s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*55}%;animation-delay:${Math.random()*3}s`;$("#stars").append(s)}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.15});
@@ -258,7 +276,7 @@ const SB="https://smapnkavgtfurozkbicl.supabase.co",KEY="sb_publishable_8Y7SRG2p
 let TOK=null,RT=null,EMAIL="",ISADM=false,ROWS=[],MYP=[],MEM=null,PAYS=[],WAL="",FLK=[],LKID=0;const SAMPLE=P.slice();
 const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 async function api(path,o={}){const h={apikey:KEY,"Content-Type":"application/json",Prefer:"return=representation",...(o.headers||{})};if(TOK)h.Authorization="Bearer "+TOK;const r=await fetch(SB+path,{...o,headers:h});const tx=await r.text();if(!r.ok){if(TOK&&!o._r&&/jwt|expired/i.test(tx)&&await refresh())return api(path,{...o,_r:1});throw new Error(tx)}return tx?JSON.parse(tx):null}
-const mapRow=r=>({id:r.id,t:r.type,h:esc(r.hood),n:[esc(r.title_ar),esc(r.title_en||r.title_ar)],p:r.price_usd||(r.price_yer?r.price_yer/RATES.YER:0),m:r.area_m2||0,r:r.rooms||0,fl:r.floors||0,f:r.featured,v:r.verified,doc:esc(r.doc_type||"—"),ins:r.inspected_at,upd:(r.updated_at||"").slice(0,10),hue:(r.id*67)%360,im:r.images||[],vid:r.video_url||""});
+const mapRow=r=>({id:r.id,t:r.type,h:esc(r.hood),n:[esc(r.title_ar),esc(r.title_en||r.title_ar)],p:r.price_usd||(r.price_yer?r.price_yer/RATES.YER:0),m:r.area_m2||0,r:r.rooms||0,fl:r.floors||0,f:r.featured,v:r.verified,doc:esc(r.doc_type||"—"),ins:r.inspected_at,upd:(r.updated_at||"").slice(0,10),hue:(r.id*67)%360,im:r.images||[],vid:r.video_url||"",st:r.status||"available"});
 async function loadAll(){try{const [rows,rt,st]=await Promise.all([api("/rest/v1/properties?select=*&order=featured.desc,id.desc"),api("/rest/v1/rates?select=*"),api("/rest/v1/settings?select=*&key=eq.wallets").catch(()=>[])]);WAL=(st[0]&&st[0].value)||"";ROWS=rows;P=rows.filter(r=>r.published).map(mapRow);rt.forEach(x=>RATES[x.currency]=+x.per_usd);await loadMine()}catch(e){console.warn(e)}
  const n=$$("[data-n]");if(n[0]){n[0].dataset.n=P.length;n[0].textContent=P.length}if(n[2]){const v=P.filter(p=>p.v).length;n[2].dataset.n=v;n[2].textContent=v}render();conv()}
 
@@ -277,7 +295,7 @@ function saveS(j){TOK=j.access_token;RT=j.refresh_token;EMAIL=(j.user&&j.user.em
 async function authReq(g,b){const r=await fetch(SB+"/auth/v1/token?grant_type="+g,{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify(b)});const j=await r.json();if(!r.ok)throw new Error(j.msg||j.error_description||j.message||"error");return j}
 async function refresh(){try{let rt=RT;if(!rt)try{rt=localStorage.getItem("dl_rt")}catch(e){}if(!rt)return false;saveS(await authReq("refresh_token",{refresh_token:rt}));return true}catch(e){dlClear();return false}}
 async function chkAdm(){try{ISADM=(await api("/rest/v1/rpc/is_admin",{method:"POST",body:"{}"}))===true}catch(e){ISADM=false}}
-async function boot(){try{if(await refresh())await chkAdm()}catch(e){}await loadAll();try{const q=new URLSearchParams(location.search).get("p");if(q&&P.find(x=>x.id==q))open(+q)}catch(e){}}
+async function boot(){try{if(await refresh())await chkAdm()}catch(e){}track("pageview");await loadAll();try{const q=new URLSearchParams(location.search).get("p");if(q&&P.find(x=>x.id==q))open(+q)}catch(e){}}
 const msgAr=m=>/Invalid login/i.test(m)?Z("البريد أو كلمة المرور غير صحيحة","Wrong email or password"):/already|registered/i.test(m)?Z("هذا البريد مسجّل. سجّل الدخول بدلاً من ذلك","Already registered. Sign in instead"):/rate|too many|limit/i.test(m)?Z("محاولات كثيرة، انتظر قليلاً","Too many attempts, please wait"):/confirm/i.test(m)?Z("أكّد بريدك أولاً من الرسالة المرسلة إليك","Confirm your email first"):Z("تعذر تنفيذ الطلب","Request failed");
 function acctForm(msg=""){showM(`<h2>${Z("حسابي","My account")}</h2><div class="f"><input id="ce" type="email" dir="ltr" placeholder="${Z("البريد الإلكتروني","Email")}" autocomplete="username"><input id="cp" type="password" dir="ltr" placeholder="${Z("كلمة المرور (8 أحرف على الأقل)","Password (8+ characters)")}" autocomplete="current-password"><button class="btn" data-a="cl">${Z("دخول","Sign in")}</button><button class="btn ghost" data-a="cs">${Z("إنشاء حساب جديد","Create account")}</button><p class="note">${msg}</p></div>`)}
 async function acct(){if(!TOK)return acctForm();await loadMine();
@@ -312,23 +330,36 @@ const ups=(t,d)=>api(`/rest/v1/${t}?on_conflict=property_id`,{method:"POST",head
 
 const shareUrl=id=>location.origin+location.pathname+"?p="+id;
 const okMap=u=>{try{const h=new URL(u);return h.protocol=="https:"&&/(^|\.)(google\.[a-z.]+|goo\.gl)$/.test(h.hostname)}catch(e){return false}};
+
+const VID=(()=>{try{let v=localStorage.getItem("dl_vid");if(!v){v=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem("dl_vid",v)}return v}catch(e){return ""}})();
+const isBot=/bot|crawl|spider|headless|lighthouse|preview/i.test(navigator.userAgent)||navigator.webdriver;
+function track(type,pid){if(ISADM||isBot||!VID)return;try{fetch(SB+"/rest/v1/events",{method:"POST",keepalive:true,headers:{apikey:KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({type,property_id:pid||null,visitor_id:VID,lang:L})}).catch(()=>{})}catch(e){}}
+async function loadStats(d){const el=$("#st");if(!el)return;el.innerHTML='<p class="note">جارٍ التحميل…</p>';
+ try{const x=await api("/rest/v1/rpc/admin_stats",{method:"POST",body:JSON.stringify({days:d})});
+ const nm=c=>{try{return c=="??"?"غير معروف":new Intl.DisplayNames(["ar"],{type:"region"}).of(c)}catch(e){return c}};
+ const card=(n,l)=>`<div class="stat"><b>${(+n||0).toLocaleString("en-US")}</b><div>${l}</div></div>`;
+ el.innerHTML=`<h3>الإحصائيات</h3><div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0">${[[1,"اليوم"],[7,"7 أيام"],[30,"30 يوماً"],[3650,"الكل"]].map(([k,l])=>`<button class="pill ${k==d?"on":""}" data-a="stp" data-i="${k}">${l}</button>`).join("")}</div>
+ <div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">${card(x.visitors,"زوار (متصفحات فريدة)")}${card(x.pageviews,"مشاهدات الصفحات")}${card(x.wa,"ضغطات واتساب")}${card(x.viewreq,"طلبات المعاينة")}${card(x.requests,"الطلبات الواردة")}${card(x.published,"عقارات منشورة")}${card(x.reserved,"محجوزة")}${card(x.sold,"مباعة")}</div>
+ <h3>الأكثر مشاهدة</h3>${(x.top||[]).map((t,i)=>`<div class="box" style="margin:6px 0;padding:10px">${i+1}. ${esc(t.title_ar)} — <b>${t.c}</b></div>`).join("")||'<p class="note">لا بيانات بعد.</p>'}
+ <h3>الدول</h3>${(x.countries||[]).map(t=>`<div class="note">${esc(nm(t.country))} — <b>${t.c}</b></div>`).join("")||'<p class="note">لا بيانات بعد.</p>'}
+ <p class="note">الأرقام تقديرية: الزائر = متصفح فريد، ولا تُحفظ عناوين IP. زياراتك أنت كمدير لا تُحتسب.</p>`}catch(e){el.innerHTML='<p class="note">تعذر تحميل الإحصائيات. تأكد من تنفيذ كود SQL الخاص بها.</p>'}}
 const NUM=[["price_usd","السعر بالدولار $"],["price_yer","السعر بالريال اليمني"],["area_m2","المساحة م²"],["area_labna","المساحة باللبنة"],["rooms","عدد الغرف"],["floors","عدد الأدوار"]];
 const showM=h=>{$("#sheet").innerHTML='<button class="x" aria-label="close">✕</button><div class="body">'+h+'</div>';$("#m").classList.add("open")};
 function login(msg=""){showM(`<h2>دخول الإدارة</h2><div class="f"><input id="ae" type="email" dir="ltr" placeholder="البريد الإلكتروني" autocomplete="username"><input id="ap" type="password" dir="ltr" placeholder="كلمة المرور" autocomplete="current-password"><button class="btn" data-a="login">دخول</button><p class="note">${msg}</p></div>`)}
 async function doLogin(){try{saveS(await authReq("password",{email:$("#ae").value.trim(),password:$("#ap").value}));await chkAdm();if(!ISADM){dlClear();return login("هذا الحساب ليس مديراً.")}await loadAll();panel()}catch(e){dlClear();login("بيانات الدخول غير صحيحة.")}}
 async function panel(){let rq=[],pr=[];try{pr=await api("/rest/v1/payment_requests?select=*&status=eq.pending&order=created_at.asc")}catch(e){}try{rq=await api("/rest/v1/requests?select=*&order=created_at.desc&limit=30")}catch(e){}
  const btn=(a,i,t)=>`<button class="pill" data-a="${a}" data-i="${i}">${t}</button>`;
- showM(`<h2>لوحة الإدارة</h2><div class="meta"><span>المنشورة: ${ROWS.filter(r=>r.published).length}</span><span>الكل: ${ROWS.length}</span><span>الطلبات: ${rq.length}</span></div>
+ showM(`<h2>لوحة الإدارة</h2><div id="st"></div><div class="meta"><span>المنشورة: ${ROWS.filter(r=>r.published).length}</span><span>الكل: ${ROWS.length}</span><span>الطلبات: ${rq.length}</span></div>
  <div style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0"><button class="btn" data-a="new">+ عقار جديد</button><button class="btn ghost" data-a="seed">استيراد نماذج مخفية</button><button class="btn ghost" data-a="out">خروج</button></div>
- <h3>العقارات</h3>${ROWS.map(r=>`<div class="box" style="margin:8px 0;padding:12px"><b>${esc(r.title_ar)}</b> · ${esc(r.hood)}<div class="meta"><span>${r.published?"منشور":"مخفي"}</span>${r.featured?"<span>مميز</span>":""}${r.verified?"<span>موثوق</span>":""}</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">${btn("edit",r.id,"تعديل")}${btn("pub",r.id,r.published?"إخفاء":"نشر")}${btn("feat",r.id,r.featured?"إلغاء التمييز":"تمييز")}${btn("ver",r.id,r.verified?"سحب الثقة":"اعتماد الثقة")}${btn("lnk",r.id,"رابط")}${btn("del",r.id,"حذف")}</div></div>`).join("")||'<p class="note">لا توجد عقارات بعد.</p>'}
+ <h3>العقارات</h3>${ROWS.map(r=>`<div class="box" style="margin:8px 0;padding:12px"><b>${esc(r.title_ar)}</b> · ${esc(r.hood)}<div class="meta"><span>${r.published?"منشور":"مخفي"}</span>${r.status&&r.status!="available"?`<span>${r.status=="sold"?"مباع":"محجوز"}</span>`:""}${r.featured?"<span>مميز</span>":""}${r.verified?"<span>موثوق</span>":""}</div><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">${btn("edit",r.id,"تعديل")}${btn("pub",r.id,r.published?"إخفاء":"نشر")}${btn("feat",r.id,r.featured?"إلغاء التمييز":"تمييز")}${btn("ver",r.id,r.verified?"سحب الثقة":"اعتماد الثقة")}${btn("lnk",r.id,"رابط")}${btn("del",r.id,"حذف")}</div></div>`).join("")||'<p class="note">لا توجد عقارات بعد.</p>'}
  <h3>طلبات العملاء</h3>${rq.map(q=>`<div class="box" style="margin:8px 0;padding:12px;font-size:14px"><b>${esc(q.kind)}</b> · ${esc(q.name)} · ${esc(q.country)}<br>${esc(q.details).replace(/\n/g,"<br>")}<div class="note">${(q.created_at||"").slice(0,10)}</div></div>`).join("")||'<p class="note">لا توجد طلبات.</p>'}
  <h3>طلبات الدفع المعلّقة (${pr.length})</h3>${pr.map(x=>`<div class="box" style="margin:8px 0;padding:12px;font-size:14px"><b>${esc(x.kind)}</b> · $${esc(x.amount_usd)} ≈ ${esc(x.amount_yer)} ر.ي<br><span dir="ltr">${esc(x.email)}</span><br>رقم العملية: <b dir="ltr">${esc(x.tx_ref)}</b> · ${esc(x.code)}${x.property_id?`<br>عقار رقم ${x.property_id}`:""}<div style="display:flex;gap:6px;margin-top:8px"><button class="btn" data-a="payok" data-i="${x.id}">تأكيد</button><button class="btn ghost" data-a="payno" data-i="${x.id}">رفض</button></div></div>`).join("")||'<p class="note">لا توجد طلبات معلّقة.</p>'}
  <h3>طرق الدفع (تظهر للعملاء)</h3><div class="f"><textarea id="wal" rows="4" placeholder="مثال:&#10;جيب: 7xxxxxxxx باسم محمد لطف&#10;ون كاش: 7xxxxxxxx">${esc(WAL)}</textarea><button class="btn" data-a="walsave">حفظ طرق الدفع</button></div>
- <h3>أسعار الصرف (لكل 1 دولار)</h3><div class="f"><input id="ry" type="number" value="${RATES.YER}"><input id="rs" type="number" step="0.01" value="${RATES.SAR}"><button class="btn" data-a="rates">حفظ الأسعار</button></div>`)}
+ <h3>أسعار الصرف (لكل 1 دولار)</h3><div class="f"><input id="ry" type="number" value="${RATES.YER}"><input id="rs" type="number" step="0.01" value="${RATES.SAR}"><button class="btn" data-a="rates">حفظ الأسعار</button></div>`);loadStats(30)}
 function form(r={},ex={}){FIM=(r.images||[]).slice();FLK=((ex.lk&&ex.lk.files)||[]).slice();LKID=r.id||0;const g=k=>esc(r[k]??"");
  showM(`<h2>${r.id?"تعديل عقار":"عقار جديد"}</h2><div class="f" id="ef"><input name="title_ar" placeholder="الاسم بالعربية" value="${g("title_ar")}"><input name="title_en" placeholder="English title" value="${g("title_en")}">
  <select name="type">${Object.keys(TYPES).filter(k=>k!="all").map(k=>`<option value="${k}" ${r.type==k?"selected":""}>${TYPES[k][0]}</option>`).join("")}</select>
- <select name="hood">${HOODS.map(h=>`<option ${r.hood==h?"selected":""}>${h}</option>`).join("")}</select>
+ <select name="status"><option value="available" ${(!r.status||r.status=="available")?"selected":""}>الحالة: متاح</option><option value="reserved" ${r.status=="reserved"?"selected":""}>الحالة: محجوز</option><option value="sold" ${r.status=="sold"?"selected":""}>الحالة: مباع</option></select><select name="hood">${HOODS.map(h=>`<option ${r.hood==h?"selected":""}>${h}</option>`).join("")}</select>
  ${NUM.map(([k,l])=>`<input name="${k}" type="number" step="any" placeholder="${l}" value="${g(k)}">`).join("")}
  <div id="ims"></div><label class="note">صور العقار الخارجية (حتى 12، تُضغط تلقائياً)</label><input id="fi" type="file" accept="image/*" multiple><p class="note" id="ist"></p><input name="video_url" type="url" dir="ltr" placeholder="رابط فيديو العقار (يوتيوب) https://..." value="${g("video_url")}"><input name="doc_type" placeholder="نوع الوثيقة: بصيرة أو سجل عقاري" value="${g("doc_type")}"><input name="inspected_at" type="date" value="${g("inspected_at")}"><textarea id="nt" rows="2" placeholder="ملاحظات خاصة بالمدير (لا تظهر للزوار أبداً)">${esc(ex.nt&&ex.nt.notes||"")}</textarea><input id="gurl" type="url" dir="ltr" placeholder="رابط الموقع الدقيق من خرائط جوجل (يظهر للعميل بعد الدفع)" value="${esc(ex.gps&&ex.gps.maps_url||"")}">${r.id?`<label class="note">الصور الداخلية والمخططات (مدفوعة ومحمية)</label><div id="lks"></div><input id="fl" type="file" accept="image/*" multiple><p class="note" id="lst"></p>`:`<p class="note">احفظ العقار أولاً ثم عدّله لإضافة الصور الداخلية والمخططات.</p>`}
  ${[["featured","عقار مميز"],["published","منشور في الموقع"],["verified","موثوق (اعتماد المدير)"]].map(([k,l])=>`<label><input style="width:auto;min-height:0" type="checkbox" name="${k}" ${r[k]?"checked":""}> ${l}</label>`).join("")}
@@ -342,6 +373,8 @@ $("#sheet").addEventListener("click",async e=>{const b=e.target.closest("[data-a
  await chkAdm();await loadAll();return acct()}catch(err){return acctForm(msgAr(err.message))}}
  if(a=="cout"){dlClear();await loadAll();return $("#m").classList.remove("open")}
  if(a=="cadm")return panel();
+ if(a=="stp"){loadStats(+id);return}
+ if(a=="wa"){track("whatsapp",+id);return}
  if(a=="share"||a=="copylink"){const p=P.find(x=>x.id==id);if(!p)return;const rr=ROWS.find(x=>x.id==id)||{},ti=rr.title_ar||p.n[0],url=shareUrl(p.id),tx=`${ti}\n📍 ${rr.hood||p.h}\n💰 ${fmt(p.p)}\n${url}`;if(a=="share"&&navigator.share){try{await navigator.share({title:ti,text:tx,url})}catch(e){}return}try{await navigator.clipboard.writeText(a=="share"?tx:url);alert(Z("تم النسخ","Copied"))}catch(e){prompt(Z("انسخ الرابط","Copy the link"),url)}return}
  if(a=="lnk"){const u=shareUrl(+id);try{await navigator.clipboard.writeText(u);alert((r&&!r.published?"تنبيه: هذا العقار مخفي ولن يفتحه الزوار قبل نشره.\n":"")+"تم نسخ الرابط:\n"+u)}catch(e){prompt("انسخ الرابط",u)}return}
  if(a=="acc")return acct();
