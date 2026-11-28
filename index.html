@@ -123,6 +123,12 @@ footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:v
  .two{grid-template-columns:repeat(3,1fr)}.stats{grid-template-columns:repeat(4,1fr)}.gal img{height:420px}
  .card:hover{box-shadow:0 18px 44px var(--sh)}}
 @media(min-width:1400px){.wrap{max-width:1360px}.grid{grid-template-columns:repeat(4,1fr)}}
+
+/* إصلاح قص الواجهة على الهاتف: عنصر flex بهامش auto كان يتمدد بعرض محتواه */
+.hero .wrap{width:100%;min-width:0}
+.search{width:100%}.search>*{min-width:0}
+.hero h1{overflow-wrap:anywhere}
+@media(max-width:600px){.search{grid-template-columns:1fr 1fr}.search input,.search #hood,.search .btn{grid-column:1/-1}}
 </style>
 </head>
 <body>
