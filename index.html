@@ -132,12 +132,44 @@ footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:v
 .fav{position:absolute;bottom:10px;inset-inline-end:10px;z-index:3;width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);background:rgba(7,11,22,.65);color:var(--gold2);font-size:20px;cursor:pointer;line-height:1}
 .fav:active{transform:scale(.9)}
 #sort{margin-top:12px;background:var(--bg)}
+
+/* ===== الإصدار السينمائي ===== */
+h2{font-size:clamp(30px,6.5vw,46px)}h2::after{content:"";display:block;width:90px;height:2px;margin-top:12px;background:linear-gradient(90deg,var(--gold),transparent)}
+.sp{text-align:center}.arch{width:110px;height:128px;margin:0 auto 10px;display:block;overflow:visible;filter:drop-shadow(0 0 14px rgba(212,175,55,.45))}
+.arch path,.arch circle{fill:none;stroke:#d4af37;stroke-width:2;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.5s .1s ease forwards}
+.arch path:nth-child(2){animation-delay:.4s}.arch circle{animation-delay:.8s;fill:rgba(243,217,139,.0)}
+.sp-ar{font:700 26px Amiri,serif;margin-top:6px;opacity:0;animation:fade2 1s 1.1s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes fade2{to{opacity:1}}
+.hero .w{display:inline-block;animation:shine 6s linear infinite,rise 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:0s,calc(.9s + var(--i)*.14s)}
+@keyframes rise{from{opacity:0;transform:translateY(.55em)}}
+.hero::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;top:6%;inset-inline-end:8%;background:radial-gradient(circle,rgba(243,217,139,.2),transparent 65%);animation:drift 14s ease-in-out infinite alternate;pointer-events:none}
+@keyframes drift{to{transform:translate(-30px,24px)}}
+.sk1{height:58%;transform:translateY(calc(var(--y,0)*.03px))}.sk2{height:50%;transform:translateY(calc(var(--y,0)*.07px))}#sky{transform:translateY(calc(var(--y,0)*.12px))}
+.lt{animation:tw 4s infinite}
+.hero .btn{position:relative;overflow:hidden}.hero .btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);transform:translateX(-130%);animation:sheen 5s 2.5s infinite}
+@keyframes sheen{to{transform:translateX(130%)}}
+.cue{position:absolute;bottom:74px;left:50%;margin-left:-20px;z-index:3;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--gold2);text-decoration:none;font-size:22px;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(8px)}}
+.ribbon{overflow:hidden;border-block:1px solid var(--line);background:var(--bg2);direction:ltr}
+.track{display:inline-flex;white-space:nowrap;gap:22px;padding:14px 0;animation:mq 75s linear infinite;font:700 20px Amiri,serif;color:var(--gold)}
+.track i{font-style:normal;color:var(--gold2);opacity:.6;font-size:12px;align-self:center}
+.ribbon:hover .track{animation-play-state:paused}@keyframes mq{to{transform:translateX(-50%)}}
+.prog{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold2));transform-origin:right;transform:scaleX(var(--p,0));pointer-events:none}
+[dir=ltr] .prog{transform-origin:left}
+header .wrap{transition:height .3s}body.scrolled header .wrap{height:50px}
+.img::before{content:"";position:absolute;inset:auto 0 0;height:50%;background:linear-gradient(transparent,rgba(7,11,22,.72));z-index:1;pointer-events:none}
+.img img,.img svg{transition:transform .8s cubic-bezier(.2,.8,.2,1)}.card:hover .img img,.card:hover .img svg{transform:scale(1.07)}
+.card.pre{opacity:0;transform:translateY(34px) scale(.97)}
+.card.pre.in{opacity:1;transform:none;transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.lite #splash,.lite .stars,.lite .cue{display:none}
+.lite *,.lite *::before,.lite *::after{animation:none!important}
+.lite .reveal,.lite .card.pre{opacity:1;transform:none}.lite .arch path,.lite .arch circle{stroke-dashoffset:0}
 </style>
 </head>
 <body>
-<div id="splash"><div><div class="mono"><span>DL</span></div><b>DAR LUTF</b><div class="gold-text" style="font:700 26px Amiri,serif;margin-top:6px">دار لطف العقارية</div></div></div>
+<div id="splash"><div class="sp"><svg class="arch" viewBox="0 0 120 140" aria-hidden="true"><path d="M20 132V62a40 40 0 0 1 80 0v70z" pathLength="1"/><path d="M36 132V64a24 24 0 0 1 48 0v68" pathLength="1"/><circle cx="60" cy="64" r="9" pathLength="1"/></svg><b>DAR LUTF</b><div class="gold-text sp-ar">دار لطف العقارية</div></div></div>
 
-<header><div class="wrap">
+<header><i class="prog"></i><div class="wrap">
 <div class="logo">دار لطف <span data-t="brandsfx">العقارية</span></div>
 <nav class="nav"><a href="#props" data-t="navp">العقارات</a><a href="#expat" data-t="nave">للمغتربين</a></nav>
 <select id="cur" class="pill" aria-label="currency" style="background:var(--bg)"><option value="YER">ر.ي</option><option value="USD">$</option><option value="SAR">ر.س</option></select>
@@ -149,12 +181,14 @@ footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:v
 <main>
 <div class="hero">
 <div class="sky"><div class="stars" id="stars"></div>
+<svg class="skyline sk1" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 300V211V211H58V224H121V162H135V153H149V162H163V184H207V223H238V214H252V223H282V203H310V194H324V203H352V219H392V177H457V200H499V160L520 140H542V223H607V215H681V150L707 130H733V156H811V157L832 137H852V180H882V171H896V180H927V202H940V193H954V202H968V159H1008V193H1024V184H1038V193H1054V212L1086 192H1118V215L1154 195H1190V191L1227 171H1264V300z" fill="#0c1431" opacity=".75"/></svg>
+<svg class="skyline sk2" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 300V197V197H17V188H31V197H48V197H130V214L169 194H208V223H276V185L310 165H344V186L368 166H393V220H422V211H436V220H464V249H476V240H490V249H502V196H563V232H577V223H591V232H605V221H691V245H710V236H724V245H743V198H808V194H885V208H925V187H997V236H1079V203H1158V231H1170V222H1184V231H1197V239L1240 219H1282V300z" fill="#111b3f"/><g fill="#f3d98b" opacity=".85"><rect class="lt" x="90" y="170" width="4" height="6" style="animation-delay:0s"/><rect class="lt" x="310" y="150" width="4" height="6" style="animation-delay:1.2s"/><rect class="lt" x="470" y="185" width="4" height="6" style="animation-delay:2.1s"/><rect class="lt" x="640" y="160" width="4" height="6" style="animation-delay:0.6s"/><rect class="lt" x="820" y="175" width="4" height="6" style="animation-delay:1.7s"/><rect class="lt" x="1010" y="150" width="4" height="6" style="animation-delay:2.6s"/><rect class="lt" x="1130" y="180" width="4" height="6" style="animation-delay:0.9s"/></g></svg>
 <svg class="skyline" id="sky" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2a5c"/><stop offset="1" stop-color="#070b16"/></linearGradient></defs>
 <g fill="url(#g)" stroke="#d4af37" stroke-opacity=".35">
 <path d="M0 300V230h40v-30h30v30h30v-60h20v-20h20v20h20v60h40v-90l10-20 10 20v90h50V200h40v-40h30v40h30v60h40v-110h14l6-30 6 30h14v110h50V210h40v-50h40v50h30v50h50v-70h30l10-25 10 25h30v70h60V220h40v-40h30v40h40v-60h20v-24l10-14 10 14v24h20v110h60v-80h40v-30h40v30h30v80h60V230h50v70z"/></g>
 <g fill="#d4af37" opacity=".7"><rect x="262" y="160" width="4" height="6"/><rect x="520" y="130" width="4" height="6"/><rect x="760" y="150" width="4" height="6"/><rect x="900" y="120" width="4" height="6"/><rect x="1040" y="175" width="4" height="6"/></g></svg></div>
 <div class="wrap">
-<h1 class="gold-text">دار لطف العقارية</h1>
+<h1><span class="w gold-text" style="--i:0">دار</span> <span class="w gold-text" style="--i:1">لطف</span> <span class="w gold-text" style="--i:2">العقارية</span></h1>
 <p class="lead" data-t="sub">اكتشف عقارك في صنعاء بثقة</p>
 <p class="founder"><span data-t="founder">المؤسس والمدير</span>: محمد لطف</p>
 <div class="search">
@@ -165,6 +199,8 @@ footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:v
 <button class="btn" id="go" data-t="search">بحث</button>
 </div></div></div>
 
+<a class="cue" href="#props" aria-label="scroll">⌄</a>
+<div class="ribbon" aria-hidden="true"><div class="track" id="track"></div></div>
 <div class="orn" aria-hidden="true"></div>
 <section id="props"><div class="wrap">
 <h2 data-t="props">العقارات</h2><p class="sub" data-t="props2">عقارات مختارة في أحياء صنعاء</p>
@@ -206,6 +242,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:v
 <div class="modal" id="m"><div class="sheet" id="sheet"></div></div>
 
 <script>
+try{const cn=navigator.connection;if(matchMedia("(prefers-reduced-motion: reduce)").matches||(cn&&cn.saveData)||(navigator.deviceMemory&&navigator.deviceMemory<=2))document.documentElement.classList.add("lite")}catch(e){}
 const WA="967777571783"; // ضع رقم واتساب الفعلي هنا
 const RATES={USD:1,YER:535,SAR:3.75}; // قيم تجريبية — يحدّثها المدير لاحقاً
 const SYM={USD:"$",YER:"ر.ي",SAR:"ر.س"};
@@ -232,7 +269,7 @@ function typeName(k){return TYPES[k][L=="ar"?0:1]}
 function render(){if(!LOADED){$("#grid").innerHTML=`<p class="empty">${Z("جارٍ تحميل العقارات…","Loading properties…")}</p>`;return}
  const q=$("#q").value.trim().toLowerCase(),h=$("#hood").value,ty=$("#type").value,mx=+$("#maxp").value;
  const list=P.filter(p=>(cat=="all"||(cat=="fav"?FAV.includes(p.id):p.t==cat))&&(ty=="all"||p.t==ty)&&(h=="all"||p.h==h)&&(!mx||p.p<=mx)&&(!q||(p.n[0]+p.n[1]+p.h).toLowerCase().includes(q)));
- const so=$("#sort").value;if(so=="pa")list.sort((a,b)=>a.p-b.p);else if(so=="pd")list.sort((a,b)=>b.p-a.p);$("#grid").innerHTML=list.length?list.map(p=>`<article class="card" data-id="${p.id}"><div class="img">${pic(p)}<button class="fav" data-f="${p.id}" aria-label="${L=="ar"?"حفظ":"Save"}">${FAV.includes(p.id)?"♥":"♡"}</button>${p.v?`<span class="badge">✔ ${L=="ar"?"موثوق":"Verified"}</span>`:""}${p.f?`<span class="badge feat">★ ${L=="ar"?"مميز":"Featured"}</span>`:""}${p.st&&p.st!="available"?`<span class="badge st">${p.st=="sold"?(L=="ar"?"مباع":"Sold"):(L=="ar"?"محجوز":"Reserved")}</span>`:""}</div><div class="cb"><h3>${p.n[L=="ar"?0:1]}</h3><div class="price">${fmt(p.p)}</div><div class="meta"><span>📍 ${p.h}</span><span>${typeName(p.t)}</span><span>${p.m} م²</span>${p.r?`<span>${p.r} ${L=="ar"?"غرف":"rooms"}</span>`:""}</div></div></article>`).join(""):`<p class="empty">${FAILED?Z("تعذر تحميل العقارات. تأكد من الاتصال وأعد المحاولة.","Could not load properties. Check your connection."):L=="ar"?"لا توجد عقارات مطابقة. جرّب «جميع المناطق» أو غيّر السعر.":"No matching properties. Try all districts or a higher price."}</p>`;
+ const so=$("#sort").value;queueMicrotask(()=>{if(document.documentElement.classList.contains("lite"))return;$$("#grid .card").forEach((c,i)=>{c.classList.add("pre");c.style.transitionDelay=(i%6)*70+"ms";cio.observe(c)})});if(so=="pa")list.sort((a,b)=>a.p-b.p);else if(so=="pd")list.sort((a,b)=>b.p-a.p);$("#grid").innerHTML=list.length?list.map(p=>`<article class="card" data-id="${p.id}"><div class="img">${pic(p)}<button class="fav" data-f="${p.id}" aria-label="${L=="ar"?"حفظ":"Save"}">${FAV.includes(p.id)?"♥":"♡"}</button>${p.v?`<span class="badge">✔ ${L=="ar"?"موثوق":"Verified"}</span>`:""}${p.f?`<span class="badge feat">★ ${L=="ar"?"مميز":"Featured"}</span>`:""}${p.st&&p.st!="available"?`<span class="badge st">${p.st=="sold"?(L=="ar"?"مباع":"Sold"):(L=="ar"?"محجوز":"Reserved")}</span>`:""}</div><div class="cb"><h3>${p.n[L=="ar"?0:1]}</h3><div class="price">${fmt(p.p)}</div><div class="meta"><span>📍 ${p.h}</span><span>${typeName(p.t)}</span><span>${p.m} م²</span>${p.r?`<span>${p.r} ${L=="ar"?"غرف":"rooms"}</span>`:""}</div></div></article>`).join(""):`<p class="empty">${FAILED?Z("تعذر تحميل العقارات. تأكد من الاتصال وأعد المحاولة.","Could not load properties. Check your connection."):L=="ar"?"لا توجد عقارات مطابقة. جرّب «جميع المناطق» أو غيّر السعر.":"No matching properties. Try all districts or a higher price."}</p>`;
 }
 function fillSelects(){
  const hs=$("#hood"),hv=hs.value||"all";hs.innerHTML=`<option value="all">${t("all")}</option>`+HOODS.map(x=>`<option>${x}</option>`).join("");hs.value=hv;
@@ -278,7 +315,9 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 $$(".reveal").forEach(e=>io.observe(e));
 const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);const n=+e.target.dataset.n;let i=0;if(!n)return;const id=setInterval(()=>{e.target.textContent=++i;if(i>=n)clearInterval(id)},900/n)}),{threshold:.5});
 $$("[data-n]").forEach(e=>co.observe(e));
-let tk=0;addEventListener("scroll",()=>{if(tk)return;tk=requestAnimationFrame(()=>{$("#sky").style.transform=`translateY(${Math.min(scrollY,600)*.25}px)`;tk=0})},{passive:true});
+let tk=0;addEventListener("scroll",()=>{if(tk)return;tk=requestAnimationFrame(()=>{const y=scrollY,r=document.documentElement.style;r.setProperty("--y",Math.min(y,900));r.setProperty("--p",(y/Math.max(1,document.documentElement.scrollHeight-innerHeight)).toFixed(3));document.body.classList.toggle("scrolled",y>40);tk=0})},{passive:true});
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const c=e.target;cio.unobserve(c);c.classList.add("in");setTimeout(()=>{c.classList.remove("pre","in");c.style.transitionDelay=""},1000)}}),{threshold:.08});
+$("#track").innerHTML=[...HOODS,...HOODS].map(h=>`<span>${h}</span>`).join("<i>◆</i>");
 $("#grid").addEventListener("pointermove",e=>{const c=e.target.closest(".card");if(!c||e.pointerType=="touch")return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.transform=`perspective(800px) rotateY(${(x-.5)*8}deg) rotateX(${(.5-y)*8}deg)`;const im=c.querySelector(".img");im.style.setProperty("--mx",x*100+"%");im.style.setProperty("--my",y*100+"%")});
 $("#grid").addEventListener("pointerleave",()=>$$(".card").forEach(c=>c.style.transform=""),true);
 
@@ -420,7 +459,7 @@ $("#sheet").addEventListener("click",async e=>{const b=e.target.closest("[data-a
  await loadAll();panel()}catch(err){alert("تعذر التنفيذ: "+err.message)}});
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 applyLang();boot();
-setTimeout(()=>$("#splash").classList.add("off"),1900);
+let _seen=false;try{_seen=sessionStorage.getItem("dl_seen")=="1";sessionStorage.setItem("dl_seen","1")}catch(e){}setTimeout(()=>$("#splash").classList.add("off"),_seen?250:2300);
 </script>
 </body>
 </html>
