@@ -164,6 +164,26 @@ header .wrap{transition:height .3s}body.scrolled header .wrap{height:50px}
 .lite #splash,.lite .stars,.lite .cue{display:none}
 .lite *,.lite *::before,.lite *::after{animation:none!important}
 .lite .reveal,.lite .card.pre{opacity:1;transform:none}.lite .arch path,.lite .arch circle{stroke-dashoffset:0}
+
+/* ===== واجهة العروض المتحركة ===== */
+.slides{position:absolute;inset:-8% 0;transform:translateY(calc(var(--y,0)*.08px))}
+.sl{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.8s ease}
+.sl.on{opacity:1;animation:kb 9s ease-out forwards}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.15) translate(-1.5%,-1%)}}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,11,22,.85) 0%,rgba(7,11,22,.5) 36%,rgba(7,11,22,.55) 62%,rgba(7,11,22,.96) 100%);pointer-events:none}
+.patw{position:absolute;inset:0;overflow:hidden;opacity:.55;pointer-events:none;-webkit-mask-image:linear-gradient(transparent 5%,#000 35%,#000 70%,transparent 98%);mask-image:linear-gradient(transparent 5%,#000 35%,#000 70%,transparent 98%)}
+.pat{position:absolute;inset:-80px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23d4af37' stroke-width='.8'%3E%3Crect x='20' y='20' width='40' height='40'/%3E%3Crect x='20' y='20' width='40' height='40' transform='rotate(45 40 40)'/%3E%3Ccircle cx='40' cy='40' r='9'/%3E%3C/g%3E%3C/svg%3E");animation:patmove 50s linear infinite}
+@keyframes patmove{to{transform:translate(80px,80px)}}
+.has-slides .patw{opacity:.1}
+.cap{position:absolute;inset-inline:0;bottom:86px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:12px;padding:0 14px}
+.capc{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:560px;width:100%;padding:12px 18px;border-radius:16px;border:1px solid var(--line);background:rgba(7,11,22,.62);backdrop-filter:blur(10px);cursor:pointer;color:#f6efdc;animation:capin .9s cubic-bezier(.2,.8,.2,1)}
+.capc b{display:block;font:700 20px Amiri,serif;color:var(--gold2)}.capc span{font-size:14px;opacity:.9}.capc i{font-style:normal;font-size:26px;color:var(--gold)}
+@keyframes capin{from{opacity:0;transform:translateY(16px)}}
+.dots{display:flex;gap:8px}.dots button{width:26px;height:4px;border:0;border-radius:4px;background:rgba(246,239,220,.35);cursor:pointer;padding:0;position:relative;overflow:hidden}
+.dots button.on{background:rgba(212,175,55,.35)}.dots button.on::after{content:"";position:absolute;inset:0;background:var(--gold2);transform-origin:right;animation:dotp 6.5s linear forwards}
+@keyframes dotp{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hero{min-height:94svh}
+.lite .sl.on{animation:none}
 </style>
 </head>
 <body>
@@ -181,12 +201,7 @@ header .wrap{transition:height .3s}body.scrolled header .wrap{height:50px}
 <main>
 <div class="hero">
 <div class="sky"><div class="stars" id="stars"></div>
-<svg class="skyline sk1" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 300V211V211H58V224H121V162H135V153H149V162H163V184H207V223H238V214H252V223H282V203H310V194H324V203H352V219H392V177H457V200H499V160L520 140H542V223H607V215H681V150L707 130H733V156H811V157L832 137H852V180H882V171H896V180H927V202H940V193H954V202H968V159H1008V193H1024V184H1038V193H1054V212L1086 192H1118V215L1154 195H1190V191L1227 171H1264V300z" fill="#0c1431" opacity=".75"/></svg>
-<svg class="skyline sk2" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M0 300V197V197H17V188H31V197H48V197H130V214L169 194H208V223H276V185L310 165H344V186L368 166H393V220H422V211H436V220H464V249H476V240H490V249H502V196H563V232H577V223H591V232H605V221H691V245H710V236H724V245H743V198H808V194H885V208H925V187H997V236H1079V203H1158V231H1170V222H1184V231H1197V239L1240 219H1282V300z" fill="#111b3f"/><g fill="#f3d98b" opacity=".85"><rect class="lt" x="90" y="170" width="4" height="6" style="animation-delay:0s"/><rect class="lt" x="310" y="150" width="4" height="6" style="animation-delay:1.2s"/><rect class="lt" x="470" y="185" width="4" height="6" style="animation-delay:2.1s"/><rect class="lt" x="640" y="160" width="4" height="6" style="animation-delay:0.6s"/><rect class="lt" x="820" y="175" width="4" height="6" style="animation-delay:1.7s"/><rect class="lt" x="1010" y="150" width="4" height="6" style="animation-delay:2.6s"/><rect class="lt" x="1130" y="180" width="4" height="6" style="animation-delay:0.9s"/></g></svg>
-<svg class="skyline" id="sky" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c2a5c"/><stop offset="1" stop-color="#070b16"/></linearGradient></defs>
-<g fill="url(#g)" stroke="#d4af37" stroke-opacity=".35">
-<path d="M0 300V230h40v-30h30v30h30v-60h20v-20h20v20h20v60h40v-90l10-20 10 20v90h50V200h40v-40h30v40h30v60h40v-110h14l6-30 6 30h14v110h50V210h40v-50h40v50h30v50h50v-70h30l10-25 10 25h30v70h60V220h40v-40h30v40h40v-60h20v-24l10-14 10 14v24h20v110h60v-80h40v-30h40v30h30v80h60V230h50v70z"/></g>
-<g fill="#d4af37" opacity=".7"><rect x="262" y="160" width="4" height="6"/><rect x="520" y="130" width="4" height="6"/><rect x="760" y="150" width="4" height="6"/><rect x="900" y="120" width="4" height="6"/><rect x="1040" y="175" width="4" height="6"/></g></svg></div>
+<div class="slides" id="slides"></div><div class="shade"></div><div class="patw" aria-hidden="true"><div class="pat"></div></div><div class="cap" id="cap"></div></div>
 <div class="wrap">
 <h1><span class="w gold-text" style="--i:0">دار</span> <span class="w gold-text" style="--i:1">لطف</span> <span class="w gold-text" style="--i:2">العقارية</span></h1>
 <p class="lead" data-t="sub">اكتشف عقارك في صنعاء بثقة</p>
@@ -199,7 +214,6 @@ header .wrap{transition:height .3s}body.scrolled header .wrap{height:50px}
 <button class="btn" id="go" data-t="search">بحث</button>
 </div></div></div>
 
-<a class="cue" href="#props" aria-label="scroll">⌄</a>
 <div class="ribbon" aria-hidden="true"><div class="track" id="track"></div></div>
 <div class="orn" aria-hidden="true"></div>
 <section id="props"><div class="wrap">
@@ -328,7 +342,7 @@ const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 async function api(path,o={}){const h={apikey:KEY,"Content-Type":"application/json",Prefer:"return=representation",...(o.headers||{})};if(TOK)h.Authorization="Bearer "+TOK;const r=await fetch(SB+path,{...o,headers:h});const tx=await r.text();if(!r.ok){if(TOK&&!o._r&&/jwt|expired/i.test(tx)&&await refresh())return api(path,{...o,_r:1});throw new Error(tx)}return tx?JSON.parse(tx):null}
 const mapRow=r=>({id:r.id,t:r.type,h:esc(r.hood),n:[esc(r.title_ar),esc(r.title_en||r.title_ar)],p:r.price_usd||(r.price_yer?r.price_yer/RATES.YER:0),m:r.area_m2||0,r:r.rooms||0,fl:r.floors||0,f:r.featured,v:r.verified,doc:esc(r.doc_type||"—"),ins:r.inspected_at,upd:(r.updated_at||"").slice(0,10),hue:(r.id*67)%360,im:r.images||[],vid:r.video_url||"",st:r.status||"available"});
 async function loadAll(){try{const [rows,rt,st]=await Promise.all([api("/rest/v1/properties?select=*&order=featured.desc,id.desc"),api("/rest/v1/rates?select=*"),api("/rest/v1/settings?select=*&key=eq.wallets").catch(()=>[])]);WAL=(st[0]&&st[0].value)||"";ROWS=rows;P=rows.filter(r=>r.published).map(mapRow);rt.forEach(x=>RATES[x.currency]=+x.per_usd);await loadMine();FAILED=false;LOADED=true}catch(e){console.warn(e);FAILED=true;LOADED=true}
- const n=$$("[data-n]");if(n[0]){n[0].dataset.n=P.length;n[0].textContent=P.length}if(n[2]){const v=P.filter(p=>p.v).length;n[2].dataset.n=v;n[2].textContent=v}render();conv()}
+ const n=$$("[data-n]");if(n[0]){n[0].dataset.n=P.length;n[0].textContent=P.length}if(n[2]){const v=P.filter(p=>p.v).length;n[2].dataset.n=v;n[2].textContent=v}buildHero();render();conv()}
 
 const okU=u=>/^https:\/\//.test(u||"");
 const pic=p=>p.im&&p.im.length&&okU(p.im[0])?`<img src="${esc(p.im[0])}" alt="${p.n[0]}" loading="lazy">`:svg(p);
@@ -398,6 +412,16 @@ const legalHtml=()=>`<h2>${Z("الخصوصية والشروط","Privacy & Terms"
 <h3>${Z("ما نجمعه","What we collect")}</h3><p>${Z("عند إنشاء حساب: بريدك الإلكتروني وكلمة مرور تُحفظ مشفّرة. وعند إرسال نموذج أو حجز معاينة: الاسم والبلد والهاتف والتفاصيل التي تكتبها. ونسجّل إحصاءات زيارة مجهولة (معرّف عشوائي للمتصفح والدولة التقريبية إن توفرت) ولا نحفظ عنوان IP. لا نبيع بياناتك.","With an account: your email and a securely hashed password. With a form or viewing request: the name, country, phone and details you type. We log anonymous visit statistics (a random browser ID and approximate country if available) and do not store IP addresses. We do not sell your data.")}</p>
 <h3>${Z("الدفع وفتح المعلومات","Payments & unlocking")}</h3><p>${Z("المبالغ المدفوعة مقابل الصور الداخلية والمخططات والموقع الدقيق وعضوية VIP هي رسوم خدمة معلومات، وليست ثمن عقار ولا عمولة. يتم الدفع بالتحويل عبر المحافظ ويُفتح المحتوى بعد تحقق المدير من وصول المبلغ. لأي اعتراض على عملية دفع تواصل معنا عبر واتساب.","Amounts paid for interior photos, plans, exact location and VIP are information-service fees, not a property price or commission. Payment is by wallet transfer and content unlocks after the manager verifies receipt. For any payment dispute, contact us on WhatsApp.")}</p>
 <h3>${Z("حدود المسؤولية","Disclaimer")}</h3><p>${Z("الأسعار والمواصفات استرشادية وقد تتغير. شارة «موثوق» تعني معاينة ميدانية من مكتبنا واعتماداً من المدير، وليست بديلاً عن التحقق من الوثائق لدى الأمين الشرعي والجهات الرسمية قبل أي صفقة.","Prices and specifications are indicative and may change. The Verified badge means a field inspection by our office and manager approval; it is not a substitute for verifying documents with the authorized notary and official bodies before any deal.")}</p></div>`;
+
+let HS=null,HSHOW=null;
+function buildHero(){const sl=$("#slides"),cap=$("#cap"),hero=document.querySelector(".hero");if(!sl)return;clearInterval(HS);sl.innerHTML="";cap.innerHTML="";
+ const rows=ROWS.filter(r=>r.published&&(r.images||[]).some(okU)).sort((a,b)=>(+!!b.featured)-(+!!a.featured)).slice(0,5);hero.classList.toggle("has-slides",rows.length>0);if(!rows.length)return;
+ let i=0;const els=rows.map((r,k)=>{const d=document.createElement("div");d.className="sl";d.dataset.bg=r.images.find(okU);if(!k)d.style.backgroundImage=`url("${d.dataset.bg}")`;sl.appendChild(d);return d});
+ const show=n=>{i=n;els.forEach((e,k)=>{e.classList.toggle("on",k==n);if(k==n&&!e.style.backgroundImage)e.style.backgroundImage=`url("${e.dataset.bg}")`});const r=rows[n],p=P.find(x=>x.id==r.id);
+  cap.innerHTML=`<div class="capc" data-id="${r.id}"><div><b>${esc(L=="ar"?r.title_ar:(r.title_en||r.title_ar))}</b><span>${esc(r.hood)}${p?" · "+fmt(p.p):""}</span></div><i>‹</i></div><div class="dots">${rows.map((_,k)=>`<button data-k="${k}" class="${k==n?"on":""}" aria-label="${k+1}"></button>`).join("")}</div>`;
+  const nx=els[(n+1)%els.length];if(nx&&!nx.style.backgroundImage){const im=new Image();im.src=nx.dataset.bg}};
+ HSHOW=n=>{show(n);if(rows.length>1){clearInterval(HS);HS=setInterval(()=>{if(!document.hidden)show((i+1)%els.length)},6500)}};HSHOW(0)}
+$("#cap").addEventListener("click",e=>{const d=e.target.closest("[data-k]");if(d&&HSHOW)return HSHOW(+d.dataset.k);const c=e.target.closest(".capc");if(c)open(+c.dataset.id)});
 const NUM=[["price_usd","السعر بالدولار $"],["price_yer","السعر بالريال اليمني"],["area_m2","المساحة م²"],["area_labna","المساحة باللبنة"],["rooms","عدد الغرف"],["floors","عدد الأدوار"]];
 const showM=h=>{$("#sheet").innerHTML='<button class="x" aria-label="close">✕</button><div class="body">'+h+'</div>';$("#m").classList.add("open")};
 function login(msg=""){showM(`<h2>دخول الإدارة</h2><div class="f"><input id="ae" type="email" dir="ltr" placeholder="البريد الإلكتروني" autocomplete="username"><input id="ap" type="password" dir="ltr" placeholder="كلمة المرور" autocomplete="current-password"><button class="btn" data-a="login">دخول</button><p class="note">${msg}</p></div>`)}
